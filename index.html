@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OGE English Reading: True / False / Not stated — 3 Practice Texts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4f7fc;
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            line-height: 1.5;
+            color: #1a2c3e;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .main-header {
+            margin-bottom: 32px;
+        }
+
+        .main-header h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #0b3b5f;
+        }
+
+        .main-header p {
+            color: #2c4b66;
+            margin-top: 8px;
+            border-left: 4px solid #f4a261;
+            padding-left: 18px;
+            font-size: 1rem;
+        }
+
+        /* text card */
+        .text-card {
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+            margin-bottom: 48px;
+            overflow: hidden;
+            transition: 0.2s;
+        }
+
+        .text-header {
+            background: #0b3b5f;
+            color: white;
+            padding: 18px 28px;
+            font-size: 1.45rem;
+            font-weight: 600;
+            border-bottom: 3px solid #f4a261;
+        }
+
+        .text-content {
+            padding: 26px 32px;
+            background: #fefef9;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 1rem;
+        }
+
+        .text-content p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .questions-section {
+            padding: 20px 32px 32px 32px;
+            background: #ffffff;
+        }
+
+        .questions-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1f5e46;
+            border-left: 5px solid #f4a261;
+            padding-left: 16px;
+            margin-bottom: 22px;
+        }
+
+        .question-item {
+            background: #fafdff;
+            margin-bottom: 14px;
+            padding: 12px 18px;
+            border-radius: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .question-text {
+            flex: 1;
+            font-weight: 500;
+            color: #1e293b;
+            font-size: 0.95rem;
+        }
+
+        .answer-buttons {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn {
+            border: none;
+            background: white;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            border: 1px solid #cbd5e1;
+            font-family: inherit;
+            min-width: 52px;
+            transition: 0.1s;
+        }
+
+        .btn-t { background: #eef2ff; color: #1e40af; border-color: #b9d0f0; }
+        .btn-f { background: #fff0f0; color: #991b1b; border-color: #f1cdcd; }
+        .btn-ns { background: #f1f5f9; color: #2d3a4b; border-color: #cbd5e1; }
+
+        .btn-t:hover, .btn-t.active-t { background: #1e40af; color: white; border-color: #1e40af; }
+        .btn-f:hover, .btn-f.active-f { background: #991b1b; color: white; border-color: #991b1b; }
+        .btn-ns:hover, .btn-ns.active-ns { background: #2d3a4b; color: white; border-color: #2d3a4b; }
+
+        .reset-btn {
+            background: #f1f5f9;
+            border: 1px solid #94a3b8;
+            padding: 5px 18px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            margin-left: 12px;
+            font-weight: 500;
+        }
+
+        .reset-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .answers-summary {
+            margin-top: 28px;
+            padding-top: 16px;
+            border-top: 2px dashed #dce3ec;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .check-btn {
+            background: #1f5e46;
+            color: white;
+            border: none;
+            padding: 8px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .check-btn:hover {
+            background: #0f3b2c;
+        }
+
+        .result-area {
+            font-size: 0.9rem;
+            font-weight: 500;
+            background: #eef2ff;
+            padding: 6px 20px;
+            border-radius: 40px;
+            color: #0b3b5f;
+        }
+
+        .correct { color: #15803d; font-weight: 700; }
+        .wrong { color: #b91c1c; }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.75rem;
+            color: #5b6e8c;
+        }
+
+        @media (max-width: 680px) {
+            .text-content { padding: 20px; }
+            .questions-section { padding: 16px 20px 28px; }
+            .question-item { flex-direction: column; align-items: stretch; }
+            .answer-buttons { justify-content: flex-start; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="main-header">
+        <h1>📖 OGE Reading Practice</h1>
+        <p>Read three texts. For statements 1–10 decide: True (1), False (2) or Not stated (3).</p>
+    </div>
+
+    <!-- ============= TEXT 1: THE HIGHLAND GAMES (Culture & Traditions) ============= -->
+    <div class="text-card" id="text1-card">
+        <div class="text-header">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Text 1. The Highland Games</div>
+        <div class="text-content">
+            <p>The Highland Games are traditional Scottish events that celebrate Celtic culture. They take place mainly in Scotland but also in other countries with Scottish communities, such as Canada and the United States. The most famous games are held in Braemar, often attended by the British royal family. The history of the games goes back several centuries, although the modern version became popular in the 19th century.</p>
+            <p>Unlike the Olympic Games, the Highland Games include unusual competitions such as tossing the caber – throwing a long wooden pole. There are also heavy athletics like hammer throw and stone put. In addition to sports, the games feature bagpipe music, highland dancing, and traditional Scottish food. To participate in heavy events, athletes do not need special qualifications; anyone can register, but most competitors train for years.</p>
+            <p>One of the most popular traditions is the mass pipe bands parade. Each band wears a distinct tartan representing a Scottish clan. Visitors can also buy woollen souvenirs and try haggis, a famous Scottish dish. Although the games attract thousands of tourists, they remain a community-focused event. The Scottish government supports the games financially to preserve cultural heritage. Interestingly, women were not allowed to compete in heavy events until the 1980s. Today, separate categories exist for male and female athletes.</p>
+            <p>The largest Highland Games outside Scotland takes place in North Carolina, USA, with over 30,000 visitors annually. However, the organisers keep the original rules and judging standards unchanged.</p>
+        </div>
+        <div class="questions-section">
+            <div class="questions-title">📌 Statements (Text 1)</div>
+            <div id="questions1"></div>
+            <div class="answers-summary">
+                <button class="check-btn" data-text="1">✅ Check answers</button>
+                <div id="result1" class="result-area">⚡ Not checked yet</div>
+                <button class="reset-btn" data-reset="1">⟳ Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============= TEXT 2: THE BENEFITS OF BILINGUALISM (Science / Psychology) ============= -->
+    <div class="text-card" id="text2-card">
+        <div class="text-header">🧠 Text 2. The Bilingual Brain</div>
+        <div class="text-content">
+            <p>Speaking two or more languages fluently is more common than many people think. According to recent studies, about half of the world’s population is bilingual. For a long time, scientists believed that growing up with two languages confused children and slowed down their cognitive development. However, modern research has completely changed this view. Today, scientists agree that bilingualism provides significant advantages for the brain.</p>
+            <p>Bilingual people often show better attention control and problem-solving skills. They can switch between tasks more quickly because their brains constantly practice managing two language systems. A study from the University of Edinburgh found that bilingual adults developed dementia symptoms four to five years later than monolingual adults. This effect remained even when researchers considered income and education levels.</p>
+            <p>Interestingly, not all bilinguals are the same. People who learn a second language as children (simultaneous bilinguals) use overlapping brain areas for both languages. Those who learn later in life (sequential bilinguals) store languages in slightly different neural regions. Nevertheless, both groups enjoy cognitive benefits. The critical factor is regular practice – even thirty minutes of speaking a second language per day can strengthen executive functions.</p>
+            <p>Despite these findings, many schools in English-speaking countries still start foreign language teaching at age 11 or 12. Experts argue that earlier exposure (from age 5-7) would be more effective. There is no evidence that learning two languages at an early age harms a child’s academic performance in their native language.</p>
+        </div>
+        <div class="questions-section">
+            <div class="questions-title">📌 Statements (Text 2)</div>
+            <div id="questions2"></div>
+            <div class="answers-summary">
+                <button class="check-btn" data-text="2">✅ Check answers</button>
+                <div id="result2" class="result-area">⚡ Not checked yet</div>
+                <button class="reset-btn" data-reset="2">⟳ Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============= TEXT 3: URBAN GARDENING (Environment / Social life) ============= -->
+    <div class="text-card" id="text3-card">
+        <div class="text-header">🌱 Text 3. Urban Gardening Movement</div>
+        <div class="text-content">
+            <p>Urban gardening is the practice of growing food and plants in cities. It includes rooftop gardens, community plots, and vertical walls. In the last decade, the movement has grown rapidly, especially in densely populated cities like New York, Tokyo, and Berlin. People participate for different reasons: fresh organic food, mental well-being, or environmental concerns. According to the UN, urban farms could provide 15-20% of the world's food by 2030 if properly supported.</p>
+            <p>One successful example is the "Prinzessinnengarten" in Berlin, started on a wasteland in 2009. Visitors can volunteer, attend workshops, and harvest vegetables. The garden saved over 500 plant varieties from extinction. Another model is rooftop hydroponics, which uses no soil and 90% less water than traditional farming. Several restaurants in Singapore now grow their own herbs and lettuce on their roofs, cutting transport costs and emissions.</p>
+            <p>However, urban gardening faces challenges. City soil often contains heavy metals, so gardeners must test it or use raised beds. Many cities have strict zoning laws that make it hard to turn empty lots into gardens. Some landlords forbid tenants from planting on balconies. Despite these obstacles, local communities have successfully lobbied for changes in cities like Paris, where new laws support green roofs. Urban gardening is not just about food – it also reduces heat in summer and improves air quality.</p>
+            <p>Critics argue that urban farming cannot replace large-scale agriculture. Nevertheless, supporters say it builds community and teaches children where food comes from. More than 30% of urban gardeners in a 2022 survey said they started growing vegetables to save money during inflation.</p>
+        </div>
+        <div class="questions-section">
+            <div class="questions-title">📌 Statements (Text 3)</div>
+            <div id="questions3"></div>
+            <div class="answers-summary">
+                <button class="check-btn" data-text="3">✅ Check answers</button>
+                <div id="result3" class="result-area">⚡ Not checked yet</div>
+                <button class="reset-btn" data-reset="3">⟳ Reset</button>
+            </div>
+        </div>
+    </div>
+    <footer>OGE format: True (1) — the statement matches the text. False (2) — contradicts. Not stated (3) — no information.</footer>
+</div>
+
+<script>
+    // ---------- CORRECT ANSWERS (T=1, F=2, NS=3) ----------
+    const answersMap = {
+        1: [3, 1, 2, 1, 2, 3, 2, 1, 3, 1],   // Text 1 (Highland Games)
+        2: [2, 1, 1, 2, 3, 1, 2, 3, 1, 2],   // Text 2 (Bilingualism)
+        3: [1, 3, 2, 2, 1, 3, 1, 2, 1, 3]    // Text 3 (Urban Gardening)
+    };
+
+    // questions arrays for each text
+    const questionsData = {
+        1: [
+            "The Highland Games only take place in Scotland.",
+            "The British royal family sometimes visits the Braemar Games.",
+            "Athletes need special qualifications to compete in heavy events.",
+            "Mass pipe bands wear tartans associated with Scottish clans.",
+            "Women have always been allowed to compete in heavy events.",
+            "The Scottish government does not support the games financially.",
+            "The largest Highland Games outside Scotland is in Canada.",
+            "The rules of the Highland Games have changed recently.",
+            "Visitors can buy haggis at the games.",
+            "The modern version of the games became popular in the 19th century."
+        ],
+        2: [
+            "Less than 30% of the world population is bilingual.",
+            "Early research claimed bilingualism harms children's cognitive development.",
+            "Bilingual adults may develop dementia later than monolinguals.",
+            "Simultaneous bilinguals store both languages in completely separate brain areas.",
+            "Sequential bilinguals do not gain any cognitive benefits.",
+            "Thirty minutes of daily second language practice is useless.",
+            "Most English-speaking schools start foreign languages at age 5-7.",
+            "There is evidence that early bilingualism damages academic performance.",
+            "The University of Edinburgh conducted a study on bilingualism.",
+            "Bilingual people have worse attention control than monolinguals."
+        ],
+        3: [
+            "Urban gardening includes rooftop and community gardens.",
+            "The UN believes urban farms might supply 15-20% of food by 2030.",
+            "Prinzessinnengarten in Berlin was started by the government.",
+            "Rooftop hydroponics uses more water than traditional farming.",
+            "City soil can contain dangerous heavy metals.",
+            "No city has passed laws to support urban gardening.",
+            "Urban gardening can help reduce summer heat in cities.",
+            "Critics believe urban farming can fully replace large-scale agriculture.",
+            "More than 30% of urban gardeners grew food to save money during inflation.",
+            "Singapore restaurants grow herbs on rooftops to reduce transport costs."
+        ]
+    };
+
+    // store user selections: { textId: { qIndex: selectedValue (1/2/3) } }
+    let userSelections = { 1: {}, 2: {}, 3: {} };
+
+    // Helper: render questions for a specific text
+    function renderQuestions(textId) {
+        const container = document.getElementById(`questions${textId}`);
+        if (!container) return;
+        const questions = questionsData[textId];
+        let html = '';
+        for (let i = 0; i < questions.length; i++) {
+            const selected = userSelections[textId][i] || null;
+            const isT = selected === 1;
+            const isF = selected === 2;
+            const isNS = selected === 3;
+            html += `
+                <div class="question-item" data-qidx="${i}">
+                    <div class="question-text">${i+1}. ${questions[i]}</div>
+                    <div class="answer-buttons">
+                        <button class="btn btn-t ${isT ? 'active-t' : ''}" data-val="1">True (1)</button>
+                        <button class="btn btn-f ${isF ? 'active-f' : ''}" data-val="2">False (2)</button>
+                        <button class="btn btn-ns ${isNS ? 'active-ns' : ''}" data-val="3">Not stated (3)</button>
+                    </div>
+                </div>
+            `;
+        }
+        container.innerHTML = html;
+
+        // attach event listeners to buttons inside this container
+        container.querySelectorAll('.question-item').forEach(item => {
+            const qIdx = parseInt(item.dataset.qidx);
+            const btns = item.querySelectorAll('.btn');
+            btns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const val = parseInt(btn.dataset.val);
+                    // update selection
+                    if (userSelections[textId][qIdx] === val) {
+                        // if same value -> deselect? Typically OGE allows change, but better keep selection, but we can keep. No unselect in typical interface, but reset available.
+                        // but for convenience we allow re-click to change, not unset. we do nothing if same? Usually user changes.
+                        // we keep new value (same -> stays)
+                    }
+                    userSelections[textId][qIdx] = val;
+                    // re-render only this text to update active styles
+                    renderQuestions(textId);
+                });
+            });
+        });
+    }
+
+    // check answers for specific text
+    function checkAnswers(textId) {
+        const answers = answersMap[textId];
+        let correctCount = 0;
+        let total = answers.length;
+        for (let i = 0; i < total; i++) {
+            const userAns = userSelections[textId][i];
+            if (userAns && userAns === answers[i]) {
+                correctCount++;
+            }
+        }
+        const resultDiv = document.getElementById(`result${textId}`);
+        if (correctCount === total) {
+            resultDiv.innerHTML = `🎉 Perfect! ${correctCount}/${total} correct.`;
+            resultDiv.style.background = "#e0f2e9";
+        } else {
+            resultDiv.innerHTML = `📊 Result: ${correctCount}/${total} correct. Keep practicing!`;
+            resultDiv.style.background = "#fff0e0";
+        }
+        // highlight wrong answers optionally? we can add visual feedback but not required.
+        // we add temporary additional note
+        const container = document.getElementById(`questions${textId}`);
+        if (container) {
+            // reset previous highlights
+            const items = container.querySelectorAll('.question-item');
+            items.forEach((item, idx) => {
+                const userAns = userSelections[textId][idx];
+                const correctAns = answers[idx];
+                // remove any custom border
+                item.style.borderLeft = "";
+                if (userAns && userAns !== correctAns) {
+                    item.style.borderLeft = "5px solid #b91c1c";
+                } else if (userAns && userAns === correctAns) {
+                    item.style.borderLeft = "5px solid #15803d";
+                } else {
+                    item.style.borderLeft = "";
+                }
+            });
+        }
+    }
+
+    function resetText(textId) {
+        userSelections[textId] = {};
+        renderQuestions(textId);
+        const resultDiv = document.getElementById(`result${textId}`);
+        resultDiv.innerHTML = `⚡ Reset — answers cleared`;
+        resultDiv.style.background = "#eef2ff";
+        // remove border highlights
+        const container = document.getElementById(`questions${textId}`);
+        if (container) {
+            container.querySelectorAll('.question-item').forEach(item => {
+                item.style.borderLeft = "";
+            });
+        }
+    }
+
+    // initial render all
+    renderQuestions(1);
+    renderQuestions(2);
+    renderQuestions(3);
+
+    // attach global listeners for check/reset buttons
+    document.querySelectorAll('.check-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const textId = parseInt(btn.dataset.text);
+            checkAnswers(textId);
+        });
+    });
+
+    document.querySelectorAll('.reset-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const textId = parseInt(btn.dataset.reset);
+            resetText(textId);
+        });
+    });
+</script>
+</body>
+</html>
